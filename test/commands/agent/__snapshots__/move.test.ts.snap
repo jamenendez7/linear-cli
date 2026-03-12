@@ -1,0 +1,36 @@
+export const snapshot = {};
+
+snapshot[`Agent Move Command - Help Text 1`] = `
+stdout:
+"
+Usage: move [issueId] [status]
+
+Description:
+
+  Move an issue to an exact workflow status
+
+Options:
+
+  -h, --help  - Show this help.      
+  -j, --json  - Output minimal JSON  
+
+"
+stderr:
+""
+`;
+
+snapshot[`Agent Move Command - JSON Output 1`] = `
+stdout:
+'{"identifier":"AUD-123","title":"Consolidar layout de conciliacion","status":"Hardening","url":"https://linear.app/audit/issue/AUD-123"}
+'
+stderr:
+""
+`;
+
+snapshot[`Agent Move Command - Missing Status JSON Error 1`] = `
+stdout:
+""
+stderr:
+'{"error":{"type":"ValidationError","message":"Status is required","suggestion":"Provide an exact workflow status name."}}
+'
+`;

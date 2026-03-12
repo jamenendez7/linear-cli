@@ -16,6 +16,10 @@ linear issue start ABC-123  # start a specific issue
 linear issue view           # see current branch's issue as markdown
 linear issue pr             # makes a PR with title/body preset, using gh cli
 linear issue create         # create a new issue
+linear get ABC-123 --json  # minimal JSON for scripts/agents
+linear list --status "PRD Ready" --team AUD --json
+linear move AUD-123 "Audit Review" --json
+linear comment AUD-123 "validated" --json
 ```
 
 it aims to be a complement to the web and desktop apps that lets you stay on the command line in an interactive or scripted way.
@@ -223,6 +227,34 @@ linear --help          # show all commands
 linear --version       # show version
 linear config          # setup the project
 linear completions     # generate shell completions
+```
+
+### agent-friendly commands
+
+these commands are designed for AI agents and shell scripts:
+
+```bash
+linear get AUD-123 --json
+linear list --status "Audit Review" --team AUD --json
+linear move AUD-123 "Hardening" --json
+linear comment AUD-123 "validated by audit" --json
+```
+
+properties:
+
+- exact workflow status matching by name
+- compact JSON output for success cases
+- compact JSON errors on stderr with non-zero exit status
+- no pager, no prompts, no relative times, no color formatting in JSON mode
+
+example outputs:
+
+```json
+{"identifier":"AUD-123","title":"Reconcile IMSS quotas","status":"Audit Review","url":"https://linear.app/..."}
+```
+
+```json
+{"error":{"type":"ValidationError","message":"Workflow status not found: Missing","suggestion":"Available statuses: PRD Ready, Audit Review"}}
 ```
 
 ## configuration options

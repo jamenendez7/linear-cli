@@ -1,0 +1,36 @@
+export const snapshot = {};
+
+snapshot[`Agent Get Command - Help Text 1`] = `
+stdout:
+"
+Usage: get [issueId]
+
+Description:
+
+  Get a single issue with agent-friendly output
+
+Options:
+
+  -h, --help  - Show this help.      
+  -j, --json  - Output minimal JSON  
+
+"
+stderr:
+""
+`;
+
+snapshot[`Agent Get Command - JSON Output 1`] = `
+stdout:
+'{"identifier":"AUD-123","title":"Conciliar cuotas obrero patronales","status":"Audit Review","url":"https://linear.app/audit/issue/AUD-123"}
+'
+stderr:
+""
+`;
+
+snapshot[`Agent Get Command - Missing Issue ID JSON Error 1`] = `
+stdout:
+""
+stderr:
+\`{"error":{"type":"ValidationError","message":"Issue ID is required","suggestion":"Provide an issue ID like 'AUD-123'."}}
+\`
+`;

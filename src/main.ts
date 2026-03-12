@@ -15,6 +15,10 @@ import { documentCommand } from "./commands/document/document.ts"
 import { configCommand } from "./commands/config.ts"
 import { schemaCommand } from "./commands/schema.ts"
 import { apiCommand } from "./commands/api.ts"
+import { getCommand } from "./commands/agent/get.ts"
+import { listCommand } from "./commands/agent/list.ts"
+import { moveCommand } from "./commands/agent/move.ts"
+import { commentCommand } from "./commands/agent/comment.ts"
 import { setCliWorkspace } from "./config.ts"
 
 // Import config and credentials setup
@@ -64,4 +68,8 @@ Environment Variables:
   .command("config", configCommand)
   .command("schema", schemaCommand)
   .command("api", apiCommand)
+  .command("get", getCommand)
+  .command("list", listCommand)
+  .command("move", moveCommand)
+  .command("comment", commentCommand)
   .parse(Deno.args)

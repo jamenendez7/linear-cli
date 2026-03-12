@@ -1,0 +1,36 @@
+export const snapshot = {};
+
+snapshot[`Agent Comment Command - Help Text 1`] = `
+stdout:
+"
+Usage: comment [issueId] [message]
+
+Description:
+
+  Add a comment with agent-friendly output
+
+Options:
+
+  -h, --help  - Show this help.      
+  -j, --json  - Output minimal JSON  
+
+"
+stderr:
+""
+`;
+
+snapshot[`Agent Comment Command - JSON Output 1`] = `
+stdout:
+'{"identifier":"AUD-123","commentId":"comment-123","url":"https://linear.app/audit/issue/AUD-123#comment-123"}
+'
+stderr:
+""
+`;
+
+snapshot[`Agent Comment Command - Missing Message JSON Error 1`] = `
+stdout:
+""
+stderr:
+'{"error":{"type":"ValidationError","message":"Comment message is required","suggestion":"Provide a comment message as the second argument."}}
+'
+`;

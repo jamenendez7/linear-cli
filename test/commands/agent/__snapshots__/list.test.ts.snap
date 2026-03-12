@@ -1,0 +1,39 @@
+export const snapshot = {};
+
+snapshot[`Agent List Command - Help Text 1`] = `
+stdout:
+"
+Usage: list
+
+Description:
+
+  List issues by exact workflow status with agent-friendly output
+
+Options:
+
+  -h, --help            - Show this help.                                 
+  --status    <status>  - Exact workflow status name                      
+  --team      <team>    - Team key                                        
+  --limit     <limit>   - Maximum number of issues to fetch  (Default: \\x1b[33m50\\x1b[39m)
+  -j, --json            - Output minimal JSON                             
+
+"
+stderr:
+""
+`;
+
+snapshot[`Agent List Command - JSON Output 1`] = `
+stdout:
+'{"status":"Audit Review","count":2,"issues":[{"identifier":"AUD-103","title":"Revisar CFDI de nomina","status":"Audit Review","url":"https://linear.app/audit/issue/AUD-103"},{"identifier":"AUD-200","title":"Validar diferencias SUA vs nomina","status":"Audit Review","url":"https://linear.app/audit/issue/AUD-200"}]}
+'
+stderr:
+""
+`;
+
+snapshot[`Agent List Command - Unknown Status JSON Error 1`] = `
+stdout:
+""
+stderr:
+'{"error":{"type":"ValidationError","message":"Workflow status not found: Missing","suggestion":"Available statuses: PRD Ready, Audit Review"}}
+'
+`;
